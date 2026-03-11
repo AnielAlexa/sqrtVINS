@@ -236,6 +236,9 @@ struct VioManagerOptions {
   /// Fast extraction threshold
   int fast_threshold = 20;
 
+  /// Feature detector type for grid extraction ("FAST" or "GFTT")
+  std::string detector_type = "FAST";
+
   /// Number of grids we should split column-wise to do feature extraction in
   int grid_x = 5;
 

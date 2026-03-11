@@ -91,7 +91,8 @@ public:
   perform_griding(const cv::Mat &img, const cv::Mat &mask,
                   const std::vector<std::pair<int, int>> &valid_locs,
                   std::vector<cv::KeyPoint> &pts, int num_features, int grid_x,
-                  int grid_y, int threshold, bool nonmaxSuppression) {
+                  int grid_y, int threshold, bool nonmaxSuppression,
+                  bool use_gftt = false) {
 
     // Return if there is nothing to extract
     if (valid_locs.empty())
@@ -141,13 +142,15 @@ public:
             // Calculate where we should be extracting from
             cv::Rect img_roi = cv::Rect(x, y, size_x, size_y);
 
-            // Extract FAST features for this part of the image
+            // Extract features for this part of the image
             std::vector<cv::KeyPoint> pts_new;
-            cv::FAST(img(img_roi), pts_new, threshold, nonmaxSuppression);
-            // cv::AGAST(img(img_roi), pts_new, threshold, nonmaxSuppression);
-            // cv::Ptr<cv::GFTTDetector> detector =
-            // cv::GFTTDetector::create(num_features_grid, 0.01, 10.0);
-            // detector->detect(img(img_roi), pts_new);
+            if (use_gftt) {
+              cv::Ptr<cv::GFTTDetector> detector =
+                  cv::GFTTDetector::create(num_features_grid, 0.01, 10.0);
+              detector->detect(img(img_roi), pts_new);
+            } else {
+              cv::FAST(img(img_roi), pts_new, threshold, nonmaxSuppression);
+            }
 
             // Now lets get the top number from this
             std::sort(pts_new.begin(), pts_new.end(),

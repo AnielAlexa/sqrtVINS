@@ -291,6 +291,7 @@ void VioManagerOptions::print_and_load_trackers(
                          false);
     parser->parse_config("num_pts", num_pts);
     parser->parse_config("fast_threshold", fast_threshold);
+    parser->parse_config("detector_type", detector_type, false);
     parser->parse_config("grid_x", grid_x);
     parser->parse_config("grid_y", grid_y);
     parser->parse_config("min_px_dist", min_px_dist);
@@ -324,6 +325,7 @@ void VioManagerOptions::print_and_load_trackers(
   PRINT_DEBUG("  - use multi-threading subs: %d\n", use_multi_threading_subs);
   PRINT_DEBUG("  - num_pts: %d\n", num_pts);
   PRINT_DEBUG("  - fast threshold: %d\n", fast_threshold);
+  PRINT_DEBUG("  - detector type: %s\n", detector_type.c_str());
   PRINT_DEBUG("  - grid X by Y: %d by %d\n", grid_x, grid_y);
   PRINT_DEBUG("  - min px dist: %d\n", min_px_dist);
   PRINT_DEBUG("  - ransac th: %.2f\n", ransac_th);

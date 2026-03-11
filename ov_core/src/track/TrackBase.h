@@ -199,6 +199,9 @@ protected:
   /// What histogram equalization method we should pre-process images with?
   HistogramMethod histogram_method;
 
+  /// Which feature detector to use in the grid extraction ("FAST" or "GFTT")
+  std::string detector_type = "FAST";
+
   /// Mutexs for our last set of image storage (img_last, pts_last, and
   /// ids_last)
   std::vector<std::mutex> mtx_feeds;

@@ -4,15 +4,15 @@ verbosity: "INFO" # ALL, DEBUG, INFO, WARNING, ERROR, SILENT
 
 use_fej: true # if first-estimate Jacobians should be used (enable for good consistency)
 integration: "rk4" # discrete, rk4, analytical (if rk4 or analytical used then analytical covariance propagation is used)
-use_stereo: true # if we have more than 1 camera, if we should try to track stereo constraints
-max_cameras: 2 # how many cameras we have 1 = mono, 2 = stereo, >2 = binocular (all mono tracking)
+use_stereo: false # if we have more than 1 camera, if we should try to track stereo constraints
+max_cameras: 1 # how many cameras we have 1 = mono, 2 = stereo, >2 = binocular (all mono tracking)
 
 use_imuavg: true
 use_rk4int: true
 
 calib_cam_extrinsics: true
 calib_cam_intrinsics: true
-calib_cam_timeoffset: false
+calib_cam_timeoffset: true
 calib_imu_intrinsics: false
 calib_imu_g_sensitivity: false
 
@@ -24,13 +24,13 @@ dt_slam_delay: 2
 
 gravity_mag: 9.8065 # kalibr calibration
 
-feat_rep_msckf: "ANCHORED_MSCKF_INVERSE_DEPTH" # ANCHORED_MSCKF_INVERSE_DEPTH
+feat_rep_msckf: "GLOBAL_3D"
 feat_rep_slam: "ANCHORED_MSCKF_INVERSE_DEPTH"
 feat_rep_aruco: "ANCHORED_MSCKF_INVERSE_DEPTH"
 
 # zero velocity update parameters we can use
 # we support either IMU-based or disparity detection.
-try_zupt: true
+try_zupt: false
 zupt_chi2_multipler: 0 # set to 0 for only disp-based
 zupt_max_velocity: 0.5
 zupt_noise_multiplier: 20
@@ -42,7 +42,7 @@ zupt_only_at_beginning: false
 
 init_window_time: 1.5 # make 2sec if using dynamic...
 init_imu_thresh: 2.0 # room1-5:0.45, room6:0.25
-init_max_disparity: -2.0
+init_max_disparity: 1.0
 init_max_features: 200
 init_window_offset:  0.01
 init_grav_opt_max_iter: 100
@@ -89,7 +89,7 @@ init_poses_log_file_path: /tmp/init_window_poses.txt
 init_metadata_log_file_path: /tmp/init_window_timing.txt
 
 use_bg_estimator: true # if we should estimate the gyroscope bias
-init_dyn_use: true # if dynamic initialization should be used
+init_dyn_use: false # if dynamic initialization should be used
 init_dyn_num_pose: 5 # number of poses to use within our window time
 init_dyn_min_deg: -1 # orientation change needed to try to init
 
@@ -114,7 +114,8 @@ filepath_gt: "/tmp/ov_groundtruth.txt"
 # we have a KLT and descriptor based (KLT is better implemented...)
 use_klt: true
 num_pts: 200
-fast_threshold: 5
+fast_threshold: 2
+detector_type: "GFTT"
 grid_x: 5
 grid_y: 5
 min_px_dist: 10
@@ -123,7 +124,7 @@ track_frequency: 31.0
 downsample_cameras: false
 ransac_th: 2.0 # ransac threshold for the essential matrix
 num_opencv_threads: 4 # -1: auto, 0-1: serial, >1: number of threads
-histogram_method: "HISTOGRAM" # NONE, HISTOGRAM, CLAHE
+histogram_method: "NONE" # NONE, HISTOGRAM, CLAHE
 
 # aruco tag tracker for the system
 # DICT_6X6_1000 from https://chev.me/arucogen/

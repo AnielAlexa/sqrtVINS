@@ -69,10 +69,12 @@ public:
       std::unordered_map<size_t, std::shared_ptr<CamBase>> cameras,
       int numfeats, int numaruco, bool stereo, HistogramMethod histmethod,
       int fast_threshold, int gridx, int gridy, int minpxdist,
-      DataType ransacth)
+      DataType ransacth, std::string det_type = "FAST")
       : TrackBase(cameras, numfeats, numaruco, stereo, histmethod),
         threshold(fast_threshold), grid_x(gridx), grid_y(gridy),
-        min_px_dist(minpxdist), ransac_thresh(ransacth) {}
+        min_px_dist(minpxdist), ransac_thresh(ransacth) {
+    detector_type = det_type;
+  }
 
   /**
    * @brief Process a new image
